@@ -36,7 +36,7 @@ jobs:
         with:
           go-version: '1.27.5'
 
-      - name: Build client and server
+      - name: Build binaries
         env:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
@@ -44,6 +44,7 @@ jobs:
         run: |
           go build -ldflags="-s -w" -o equac-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} nequac.go
           go build -ldflags="-s -w" -o equas-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} nequas.go
+          go build -ldflags="-s -w" -o settings-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} parsejson.go
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -52,6 +53,7 @@ jobs:
           path: |
             equac-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
             equas-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+            settings-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
 
   release:
     needs: build
