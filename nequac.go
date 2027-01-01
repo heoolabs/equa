@@ -73,7 +73,7 @@ type FurjeConfig struct {
 
 const (
 	headerSize = 8
-    pooplSize = 4
+    poopSize = 4
 	CLIENT     = false
 	SERVER     = true
 	SYN        = 0xA
