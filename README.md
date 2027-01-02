@@ -27,7 +27,7 @@
   <summary>Android/Linux arm64</summary>
   
   ```bash
-  mkdir -p equa && cd equa && curl -fsSLO https://github.com/heoolabs/equa/releases/latest/download/installer-android-arm64 && chmod +x ./installer-android-arm64 && ./installer-android-arm64
+  pkg install -y curl proot && mkdir -p equa && cd equa && curl -fsSLO https://github.com/heoolabs/equa/releases/latest/download/installer-android-arm64 && chmod +x ./installer-android-arm64 && termux-chroot ./installer-android-arm64
   ```
 
 </details>
