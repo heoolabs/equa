@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Версия релиза (например, v1.0.0)'
+        description: 'Версия релиза'
         required: true
         default: 'v1.0.0'
 
@@ -45,6 +45,7 @@ jobs:
           go build -ldflags="-s -w" -o equac-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} nequac.go
           go build -ldflags="-s -w" -o equas-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} nequas.go
           go build -ldflags="-s -w" -o settings-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} parsejson.go
+          go build -ldflags="-s -w" -o installer-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }} installer.go
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -54,6 +55,7 @@ jobs:
             equac-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
             equas-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
             settings-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
+            installer-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}
 
   release:
     needs: build
